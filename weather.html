@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: lightblue;
+        }
+        .container{
+            width: 450px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0,0,10px rgba(0,0,0,0.1);
+        }
+        h1{
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        input{
+            width: 180px;
+            height: 30px;
+            font-size: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+
+        }
+        button{
+            width: 150px;
+            height: 35px;
+            border-radius: 5px;
+            border: none;
+            background-color: blue;
+            color: white;
+            font-size: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover{
+            background-color: rgb(15, 15, 112);
+        }
+        .weather-box{
+            margin-top: 20px ;
+        }
+        h2{
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather App</h1>
+        <input type="text" id="city" placeholder="Enter a City">
+        <button onclick="getweather()">Search</button>
+        <div class="weather-box">
+            <h2 id="temp"></h2>
+            <h2 id="feels"></h2>
+            <h2 id="status"></h2>
+            <h2 id="desc"></h2>
+        </div>
+    </div>
+    <script>
+        async function getweather(){
+            let city = document.getElementById("city").value;
+            let apiKey = 'c7f0fccd1d205d73ddc15ff6627cec13';
+            let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+            let response = await fetch(url);
+            let data =  await response.json();
+
+            document.getElementById("temp").innerText = `Temperature: ${data.main.temp}°C`;
+
+            document.getElementById("feels").innerText = `Feel Like : ${data.main.feels_like}°C`;
+
+            document.getElementById("desc").innerText = `Condition:${data.weather[0].description}`;
+
+            let sunrise = data.sys.sunrise * 1000;
+            let sunset = data.sys.sunset * 1000;
+            let current = Date.now();
+
+            let isNight = current < sunrise || current > sunset;
+
+            if(isNight){
+                document.getElementById("status").innerText = "🌙 Feeling: Night";
+                document.body.style.background = "#0a0f24";  // Night Mode
+                document.body.style.color = "white";
+            }else{
+                document.getElementById("status").innerText = "☀️ Feeling: Day";
+                document.body.style.background = "#87ceeb"; // Day Mode
+                document.body.style.color = "black";
+            }
+        }
+    </script>
+    
+</body>
+</html>
